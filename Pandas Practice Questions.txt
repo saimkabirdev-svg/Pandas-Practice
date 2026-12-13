@@ -1,0 +1,135 @@
+Problem Statement
+
+You have been hired as a Junior Data Analyst at a university.
+
+The university has provided you with student records containing information about students, their departments, attendance, marks, fees and academic performance.
+
+However, the dataset is messy:
+- Some records contain missing values.
+- Some students appear more than once.
+- Some columns have incorrect data types.
+- Some values contain unnecessary spaces.
+- Student information is distributed across multiple datasets.
+Your responsibility is to use Python Pandas to clean, organize, analyze and summarize the university's data.
+
+2. Your Dataset
+You will work with three DataFrames.
+
+Dataset A: Students
+
+import pandas as pd
+import numpy as np
+
+students = pd.DataFrame({
+    "Student_ID": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110,
+                   103, 111, 112, 113, 114],
+
+    "Name": ["Ali", "Ahmed", "Sara", "Usman", "Fatima",
+             "Hassan", "Ayesha", "Bilal", "Zain", "Hira",
+             "Sara", "Hamza", "Maryam", "Omar", "Noor"],
+
+    "Age": [20, 21, np.nan, 19, 22, 20, 21, 23, 19, 20,
+            np.nan, 22, 21, 20, 24],
+
+    "Department": ["IT", "CS", "AI", "IT", "CS", "AI", "IT",
+                   "CS", "AI", "IT", "AI", "CS", "IT", "AI", "CS"],
+
+    "City": ["Lahore", "Karachi", "Islamabad", "Lahore",
+             "Karachi", "Islamabad", "Lahore", "Karachi",
+             "Islamabad", "Lahore", "Islamabad", "Karachi",
+             "Lahore", "Islamabad", "Karachi"],
+
+    "Gender": ["Male", "Male", "Female", "Male", "Female",
+               "Male", "Female", "Male", "Male", "Female",
+               "Female", "Male", "Female", "Male", "Female"]
+})
+
+Dataset B: Academic Records
+
+academic = pd.DataFrame({
+    "Student_ID": [101, 102, 103, 104, 105, 106, 107, 108,
+                   109, 110, 111, 112, 113, 114],
+
+    "Math": [85, 78, 92, 45, 88, np.nan, 76, 90,
+             55, 95, 82, 89, 67, 91],
+
+    "Python": [90, 82, 95, 50, 91, 85, np.nan, 88,
+               60, 98, 87, 92, 70, 94],
+
+    "Statistics": [88, 80, 94, 48, 85, 79, 74, 92,
+                   58, 96, 84, 90, 68, np.nan],
+
+    "Attendance": [95, 85, 98, 60, 90, 75, 80, 92,
+                   65, 99, 88, 95, np.nan, 97]
+})
+
+Dataset C: Fee Records
+
+fees = pd.DataFrame({
+    "Student_ID": [101, 102, 103, 104, 105, 106, 107,
+                   108, 109, 110, 111, 112, 113, 114],
+
+    "Total_Fee": [100000, 100000, 120000, 100000, 120000,
+                  120000, 100000, 120000, 120000, 100000,
+                  120000, 100000, 100000, 120000],
+
+    "Paid_Fee": [100000, 80000, 120000, 50000, 120000,
+                 90000, 100000, 120000, 60000, 100000,
+                 120000, 70000, 100000, 120000],
+
+    "Payment_Status": ["Paid", "Pending", "Paid", "Pending",
+                       "Paid", "Pending", "Paid", "Paid",
+                       "Pending", "Paid", "Paid", "Pending",
+                       "Paid", "Paid"]
+})
+
+Complete all the following stages using Pandas.
+
+Stage 1 – Data Exploration
+
+1. Display the first five and last five records of each DataFrame.
+2. Find the number of rows and columns in each dataset.
+3. Display the column names and data types.
+4. Generate statistical summaries.
+5. Find the number of unique students and departments.
+6. Check whether the datasets contain missing values.
+Concepts: head(), tail(), shape, info(), describe(), columns, dtypes, nunique(), unique(), isnull().
+
+Stage 2 – Data Cleaning
+
+7. Find all duplicate student records.
+8. Remove duplicate students using Student_ID.
+9. Check for missing values in Age, Math, Python, Statistics and Attendance.
+10. Fill missing Age values using the median age.
+11. Fill missing subject marks using the respective subject's mean.
+12. Fill missing Attendance using the median attendance.
+13. Check whether any duplicate records remain.
+14. Make sure all numerical columns have appropriate numerical data types.
+Concepts: duplicated(), drop_duplicates(), fillna(), mean(), median(), astype(), isna().
+
+Stage 3 – Data Manipulation
+
+15. Create a new column called Total_Marks containing the sum of all three subjects.
+16. Create an Average_Marks column.
+17. Create a Result column:
+- Pass if Average_Marks is at least 50.
+- Fail otherwise.
+18. Create a Performance column:
+- Excellent: 90 or above.
+- Good: 75–89.99.
+- Average: 60–74.99.
+- Poor: Below 60.
+19. Create a Remaining_Fee column by subtracting Paid_Fee from Total_Fee.
+20. Create a new column called Fee_Status based on whether the remaining fee is zero or greater than zero.
+Concepts: Column creation, arithmetic operations, apply(), lambda, conditional statements, map().
+
+Stage 4 – Selecting and Filtering
+
+21. Display only Name, Department and Average_Marks.
+22. Find students with Average_Marks above 80.
+23. Find students who passed and have attendance above 85%.
+24. Find female students from the IT department.
+25. Find students whose Average_Marks are between 70 and 90.
+26. Find students belonging to IT or AI departments.
+27. Display the top five students according to Average_Marks.
+Concepts: Column selection, loc[], iloc[], Boolean indexing, isin(), between(), sort_values().
